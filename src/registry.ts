@@ -3,7 +3,7 @@ import type { ComponentType } from 'react'
 export type DevCommand = {
   name: string
   description?: string
-  panel: ComponentType
+  panel: ComponentType<object>
 }
 
 export function mergeCommands(
