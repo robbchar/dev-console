@@ -5,10 +5,17 @@
   "main": "./dist/dev-console.cjs.js",
   "module": "./dist/dev-console.es.js",
   "types": "./dist/index.d.ts",
+  "sideEffects": false,
   "exports": {
     ".": {
-      "import": "./dist/dev-console.es.js",
-      "require": "./dist/dev-console.cjs.js"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/dev-console.es.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/dev-console.cjs.js"
+      }
     }
   },
   "files": [

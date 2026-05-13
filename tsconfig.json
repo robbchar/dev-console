@@ -6,12 +6,9 @@
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
     "strict": true,
-    "declaration": true,
-    "declarationMap": true,
-    "sourceMap": true,
-    "outDir": "dist",
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
+    "isolatedModules": true,
     "noEmit": true,
     "types": ["vite/client"]
   },
