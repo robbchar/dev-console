@@ -1,10 +1,10 @@
 import type { DevCommand } from './registry'
 
 export type State = {
-  paletteOpen: boolean
-  query: string
-  selectedIndex: number
-  activeCommand: DevCommand | null
+  readonly paletteOpen: boolean
+  readonly query: string
+  readonly selectedIndex: number
+  readonly activeCommand: DevCommand | null
 }
 
 export type Action =

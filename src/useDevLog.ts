@@ -4,18 +4,17 @@ import { isDevEnabled } from './env'
 
 type LogFn = (message: string, data?: unknown) => void
 
-const noop: LogFn = () => {}
-
 export function useDevLog(): { log: LogFn } {
-  const log = useCallback<LogFn>((message, data) => {
-    if (isDevEnabled()) {
-      logBuffer.push({ timestamp: new Date(), message, data })
-    }
-  }, [])
+  const enabled = isDevEnabled()
 
-  if (!isDevEnabled()) {
-    return { log: noop }
-  }
+  const log = useCallback<LogFn>(
+    (message, data) => {
+      if (enabled) {
+        logBuffer.push({ timestamp: new Date(), message, data })
+      }
+    },
+    [enabled],
+  )
 
   return { log }
 }
