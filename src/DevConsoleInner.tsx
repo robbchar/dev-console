@@ -24,6 +24,7 @@ const initialState: State = {
 function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'OPEN_PALETTE':
+      if (state.paletteOpen) return state
       return { ...state, paletteOpen: true, query: '', selectedIndex: 0 }
     case 'CLOSE_PALETTE':
       return { ...state, paletteOpen: false, query: '', selectedIndex: 0 }
@@ -35,8 +36,10 @@ function reducer(state: State, action: Action): State {
       return { ...state, paletteOpen: false, query: '', activeCommand: action.command }
     case 'CLOSE_PANEL':
       return { ...state, activeCommand: null }
-    default:
-      return state
+    default: {
+      const _exhaustive: never = action
+      return _exhaustive
+    }
   }
 }
 
@@ -65,6 +68,14 @@ export default function DevConsoleInner({ commands, children }: Props) {
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === '/') {
+        const target = e.target as HTMLElement
+        if (
+          target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.isContentEditable
+        ) {
+          return
+        }
         e.preventDefault()
         dispatch({ type: 'OPEN_PALETTE' })
       }

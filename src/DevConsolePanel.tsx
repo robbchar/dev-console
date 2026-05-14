@@ -9,23 +9,22 @@ type Props = {
 }
 
 export function DevConsolePanel({ command, dispatch }: Props) {
-  function close() {
-    dispatch({ type: 'CLOSE_PANEL' })
-  }
-
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') close()
+      if (e.key === 'Escape') dispatch({ type: 'CLOSE_PANEL' })
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [])
+  }, [dispatch])
 
   const PanelComponent = command.panel
 
   return (
     <>
-      <div className="dev-console-panel-backdrop" onMouseDown={close} />
+      <div
+        className="dev-console-panel-backdrop"
+        onMouseDown={() => dispatch({ type: 'CLOSE_PANEL' })}
+      />
       <div
         className="dev-console-panel"
         role="dialog"
@@ -34,7 +33,11 @@ export function DevConsolePanel({ command, dispatch }: Props) {
       >
         <div className="dev-console-panel__header">
           <span className="dev-console-panel__title">{command.name}</span>
-          <button className="dev-console-panel__close" onClick={close} aria-label="Close panel">
+          <button
+            className="dev-console-panel__close"
+            onClick={() => dispatch({ type: 'CLOSE_PANEL' })}
+            aria-label="Close panel"
+          >
             ✕
           </button>
         </div>
