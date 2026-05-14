@@ -1,0 +1,232 @@
+.dev-console-root {
+  --dc-bg: #1e1e1e;
+  --dc-border: #3e3e3e;
+  --dc-text: #d4d4d4;
+  --dc-text-muted: #858585;
+  --dc-accent: #264f78;
+  --dc-overlay: rgba(0, 0, 0, 0.6);
+  --dc-radius: 6px;
+  --dc-font: ui-monospace, 'Cascadia Code', 'Source Code Pro', monospace;
+}
+
+/* ── Palette ─────────────────────────────────────────── */
+
+.dev-console-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+}
+
+.dev-console-palette {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 560px;
+  max-width: calc(100vw - 32px);
+  background: var(--dc-bg);
+  border: 1px solid var(--dc-border);
+  border-radius: var(--dc-radius);
+  font-family: var(--dc-font);
+  color: var(--dc-text);
+  z-index: 9999;
+  box-shadow: 0 16px 70px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.dev-console-palette__input {
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--dc-border);
+  color: var(--dc-text);
+  font-family: var(--dc-font);
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.dev-console-palette__input::placeholder {
+  color: var(--dc-text-muted);
+}
+
+.dev-console-palette__list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.dev-console-palette__item {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px;
+  cursor: pointer;
+  gap: 2px;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+
+.dev-console-palette__item:hover,
+.dev-console-palette__item--active {
+  background: var(--dc-accent);
+}
+
+.dev-console-palette__name {
+  font-size: 13px;
+  color: var(--dc-text);
+}
+
+.dev-console-palette__description {
+  font-size: 11px;
+  color: var(--dc-text-muted);
+}
+
+.dev-console-palette__empty {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--dc-text-muted);
+}
+
+/* ── Panel ───────────────────────────────────────────── */
+
+.dev-console-panel-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--dc-overlay);
+  z-index: 9998;
+}
+
+.dev-console-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 640px;
+  max-width: 100vw;
+  background: var(--dc-bg);
+  border-left: 1px solid var(--dc-border);
+  font-family: var(--dc-font);
+  color: var(--dc-text);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dev-console-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--dc-border);
+  flex-shrink: 0;
+}
+
+.dev-console-panel__title {
+  font-size: 13px;
+  color: var(--dc-text);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dev-console-panel__close {
+  background: none;
+  border: none;
+  color: var(--dc-text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.dev-console-panel__close:hover {
+  color: var(--dc-text);
+}
+
+.dev-console-panel__content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+/* ── Log Panel ───────────────────────────────────────── */
+
+.dev-console-log-panel__empty {
+  padding: 16px;
+  font-size: 13px;
+  color: var(--dc-text-muted);
+}
+
+.dev-console-log-entry {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--dc-border);
+  font-size: 12px;
+}
+
+.dev-console-log-entry__meta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.dev-console-log-entry__timestamp {
+  color: var(--dc-text-muted);
+  flex-shrink: 0;
+}
+
+.dev-console-log-entry__message {
+  color: var(--dc-text);
+}
+
+.dev-console-log-entry__data {
+  color: var(--dc-text-muted);
+  margin-top: 4px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* ── Env Panel ───────────────────────────────────────── */
+
+.dev-console-env-panel {
+  padding: 8px 0;
+}
+
+.dev-console-env-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.dev-console-env-table th {
+  text-align: left;
+  padding: 6px 16px;
+  color: var(--dc-text-muted);
+  font-weight: normal;
+  border-bottom: 1px solid var(--dc-border);
+  position: sticky;
+  top: 0;
+  background: var(--dc-bg);
+}
+
+.dev-console-env-table td {
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--dc-border);
+  vertical-align: top;
+}
+
+.dev-console-env-table td:first-child {
+  color: var(--dc-text-muted);
+  width: 40%;
+  word-break: break-all;
+}
+
+.dev-console-env-table td:last-child {
+  color: var(--dc-text);
+  word-break: break-all;
+}
