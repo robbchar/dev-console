@@ -23,9 +23,10 @@ describe('logBuffer', () => {
 
   it('subscribe fires listener on push', () => {
     const listener = vi.fn()
-    logBuffer.subscribe(listener)
+    const unsub = logBuffer.subscribe(listener)
     logBuffer.push({ timestamp: new Date(), message: 'ping' })
     expect(listener).toHaveBeenCalledTimes(1)
+    unsub()
   })
 
   it('subscribe returns unsubscribe function that stops notifications', () => {
