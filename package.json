@@ -5,7 +5,6 @@
   "main": "./dist/dev-console.cjs.js",
   "module": "./dist/dev-console.es.js",
   "types": "./dist/index.d.ts",
-  "sideEffects": false,
   "exports": {
     ".": {
       "import": {

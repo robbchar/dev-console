@@ -57,6 +57,11 @@ export function DevConsolePalette({ commands, query, selectedIndex, dispatch }: 
         <input
           ref={inputRef}
           className="dev-console-palette__input"
+          role="combobox"
+          aria-expanded={filtered.length > 0}
+          aria-haspopup="listbox"
+          aria-controls="dc-palette-listbox"
+          aria-activedescendant={filtered.length > 0 ? `dc-palette-option-${safeIndex}` : undefined}
           value={query}
           placeholder="Type a command…"
           onChange={(e) => dispatch({ type: 'SET_QUERY', query: e.target.value })}
@@ -66,20 +71,25 @@ export function DevConsolePalette({ commands, query, selectedIndex, dispatch }: 
         {filtered.length === 0 ? (
           <div className="dev-console-palette__empty">No commands match &ldquo;{query}&rdquo;</div>
         ) : (
-          <ul className="dev-console-palette__list" role="menu">
+          <ul
+            className="dev-console-palette__list"
+            role="listbox"
+            id="dc-palette-listbox"
+            aria-label="Commands"
+          >
             {filtered.map((cmd, i) => (
-              <li key={cmd.name}>
-                <button
-                  role="menuitem"
-                  className={`dev-console-palette__item${i === safeIndex ? ' dev-console-palette__item--active' : ''}`}
-                  onMouseDown={() => dispatch({ type: 'ACTIVATE_COMMAND', command: cmd })}
-                  tabIndex={-1}
-                >
-                  <span className="dev-console-palette__name">{cmd.name}</span>
-                  {cmd.description && (
-                    <span className="dev-console-palette__description">{cmd.description}</span>
-                  )}
-                </button>
+              <li
+                key={cmd.name}
+                id={`dc-palette-option-${i}`}
+                role="option"
+                aria-selected={i === safeIndex}
+                className={`dev-console-palette__item${i === safeIndex ? ' dev-console-palette__item--active' : ''}`}
+                onMouseDown={() => dispatch({ type: 'ACTIVATE_COMMAND', command: cmd })}
+              >
+                <span className="dev-console-palette__name">{cmd.name}</span>
+                {cmd.description && (
+                  <span className="dev-console-palette__description">{cmd.description}</span>
+                )}
               </li>
             ))}
           </ul>

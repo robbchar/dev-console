@@ -35,7 +35,7 @@ function renderPalette(
 describe('DevConsolePalette', () => {
   it('renders an input with focus', () => {
     renderPalette()
-    expect(screen.getByRole('textbox')).toHaveFocus()
+    expect(screen.getByRole('combobox')).toHaveFocus()
   })
 
   it('shows all commands when query is empty', () => {
@@ -60,7 +60,7 @@ describe('DevConsolePalette', () => {
   it('dispatches SET_QUERY when user types', async () => {
     const dispatch = vi.fn()
     renderPalette({ dispatch })
-    await userEvent.type(screen.getByRole('textbox'), 'l')
+    await userEvent.type(screen.getByRole('combobox'), 'l')
     expect(dispatch).toHaveBeenCalledWith({ type: 'SET_QUERY', query: 'l' })
   })
 
@@ -112,7 +112,7 @@ describe('DevConsolePalette', () => {
   it('dispatches ACTIVATE_COMMAND when clicking a list item', async () => {
     const dispatch = vi.fn()
     renderPalette({ dispatch })
-    fireEvent.mouseDown(screen.getByText('log').closest('button')!)
+    fireEvent.mouseDown(screen.getByText('log').closest('[role="option"]')!)
     expect(dispatch).toHaveBeenCalledWith({
       type: 'ACTIVATE_COMMAND',
       command: allCommands[0],
