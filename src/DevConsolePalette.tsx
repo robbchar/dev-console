@@ -17,6 +17,8 @@ export function DevConsolePalette({ commands, query, selectedIndex, dispatch }: 
     c.name.toLowerCase().includes(query.toLowerCase()),
   )
 
+  const safeIndex = Math.min(selectedIndex, Math.max(0, filtered.length - 1))
+
   useEffect(() => {
     inputRef.current?.focus()
   }, [])
@@ -24,16 +26,16 @@ export function DevConsolePalette({ commands, query, selectedIndex, dispatch }: 
   function handleKeyDown(e: React.KeyboardEvent) {
     if (e.key === 'ArrowDown') {
       e.preventDefault()
-      if (selectedIndex < filtered.length - 1) {
-        dispatch({ type: 'SELECT_INDEX', index: selectedIndex + 1 })
+      if (safeIndex < filtered.length - 1) {
+        dispatch({ type: 'SELECT_INDEX', index: safeIndex + 1 })
       }
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
-      if (selectedIndex > 0) {
-        dispatch({ type: 'SELECT_INDEX', index: selectedIndex - 1 })
+      if (safeIndex > 0) {
+        dispatch({ type: 'SELECT_INDEX', index: safeIndex - 1 })
       }
     } else if (e.key === 'Enter') {
-      const cmd = filtered[selectedIndex]
+      const cmd = filtered[safeIndex]
       if (cmd) dispatch({ type: 'ACTIVATE_COMMAND', command: cmd })
     } else if (e.key === 'Escape') {
       dispatch({ type: 'CLOSE_PALETTE' })
@@ -46,7 +48,12 @@ export function DevConsolePalette({ commands, query, selectedIndex, dispatch }: 
         className="dev-console-palette-backdrop"
         onMouseDown={() => dispatch({ type: 'CLOSE_PALETTE' })}
       />
-      <div className="dev-console-palette" role="dialog" aria-label="Dev console">
+      <div
+        className="dev-console-palette"
+        role="dialog"
+        aria-label="Dev command palette"
+        aria-modal="true"
+      >
         <input
           ref={inputRef}
           className="dev-console-palette__input"
@@ -59,12 +66,14 @@ export function DevConsolePalette({ commands, query, selectedIndex, dispatch }: 
         {filtered.length === 0 ? (
           <div className="dev-console-palette__empty">No commands match &ldquo;{query}&rdquo;</div>
         ) : (
-          <ul className="dev-console-palette__list" role="listbox">
+          <ul className="dev-console-palette__list" role="menu">
             {filtered.map((cmd, i) => (
-              <li key={cmd.name} role="option" aria-selected={i === selectedIndex}>
+              <li key={cmd.name}>
                 <button
-                  className={`dev-console-palette__item${i === selectedIndex ? ' dev-console-palette__item--active' : ''}`}
+                  role="menuitem"
+                  className={`dev-console-palette__item${i === safeIndex ? ' dev-console-palette__item--active' : ''}`}
                   onMouseDown={() => dispatch({ type: 'ACTIVATE_COMMAND', command: cmd })}
+                  tabIndex={-1}
                 >
                   <span className="dev-console-palette__name">{cmd.name}</span>
                   {cmd.description && (

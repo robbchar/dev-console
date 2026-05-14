@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { DevCommand } from './registry'
 import type { Action } from './types'
@@ -98,5 +98,32 @@ describe('DevConsolePalette', () => {
   it('shows command description when present', () => {
     renderPalette()
     expect(screen.getByText('View log entries')).toBeInTheDocument()
+  })
+
+  it('does not dispatch SELECT_INDEX when ArrowDown at last filtered item', async () => {
+    const dispatch = vi.fn()
+    renderPalette({ dispatch, selectedIndex: 2 }) // 3 commands total, index 2 is last
+    await userEvent.keyboard('{ArrowDown}')
+    expect(dispatch).not.toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'SELECT_INDEX' }),
+    )
+  })
+
+  it('dispatches ACTIVATE_COMMAND when clicking a list item', async () => {
+    const dispatch = vi.fn()
+    renderPalette({ dispatch })
+    fireEvent.mouseDown(screen.getByText('log').closest('button')!)
+    expect(dispatch).toHaveBeenCalledWith({
+      type: 'ACTIVATE_COMMAND',
+      command: allCommands[0],
+    })
+  })
+
+  it('dispatches CLOSE_PALETTE when clicking the backdrop', async () => {
+    const dispatch = vi.fn()
+    renderPalette({ dispatch })
+    const backdrop = document.querySelector('.dev-console-palette-backdrop')!
+    fireEvent.mouseDown(backdrop)
+    expect(dispatch).toHaveBeenCalledWith({ type: 'CLOSE_PALETTE' })
   })
 })
