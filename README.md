@@ -59,9 +59,25 @@ function MyComponent() {
 
 `log(message, data?)` — `data` is optional and displayed as formatted JSON in the `/log` panel.
 
+## Console capture
+
+In dev mode, `console.log`, `console.warn`, and `console.error` are automatically captured and forwarded to the `/log` panel. Each entry shows a coloured level badge (`log` / `warn` / `error`). The original console methods still work normally — capture is purely additive.
+
+## Persistent panels
+
+By default panels close on Escape and backdrop click. Set `persistent: true` on a command to keep the panel open — the app remains fully interactive behind it, and a left/right dock toggle appears in the panel header so you can move it out of the way.
+
+```tsx
+const commands: DevCommand[] = [
+  { name: 'state', description: 'App state', panel: StatePanel, persistent: true },
+]
+```
+
+The built-in `/log` command is persistent by default. `/env` is not.
+
 ## Registering custom commands
 
-A command is a `{ name, description?, panel }` object where `panel` is any React component that takes no props:
+A command is a `{ name, description?, panel, persistent? }` object where `panel` is any React component that takes no props:
 
 ```tsx
 import type { DevCommand } from 'dev-console'
@@ -128,9 +144,10 @@ yarn dev
 
 ```ts
 type DevCommand = {
-  name: string           // shown in palette, used for filtering
-  description?: string   // shown as subtitle in palette
+  name: string                        // shown in palette, used for filtering
+  description?: string                // shown as subtitle in palette
   panel: React.ComponentType<object>  // rendered when command is activated, must take no props
+  persistent?: boolean                // if true, panel stays open; app stays interactive behind it
 }
 ```
 

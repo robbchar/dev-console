@@ -65,10 +65,6 @@
   padding: 8px 16px;
   cursor: pointer;
   gap: 2px;
-  border: none;
-  background: none;
-  width: 100%;
-  text-align: left;
 }
 
 .dev-console-palette__item:hover,
@@ -104,18 +100,26 @@
 .dev-console-panel {
   position: fixed;
   top: 0;
-  right: 0;
   bottom: 0;
   width: 640px;
   max-width: 100vw;
   background: var(--dc-bg);
-  border-left: 1px solid var(--dc-border);
   font-family: var(--dc-font);
   color: var(--dc-text);
   z-index: 9999;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+
+.dev-console-panel--right {
+  right: 0;
+  border-left: 1px solid var(--dc-border);
+}
+
+.dev-console-panel--left {
+  left: 0;
+  border-right: 1px solid var(--dc-border);
 }
 
 .dev-console-panel__header {
@@ -133,6 +137,26 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+.dev-console-panel__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dev-console-panel__dock {
+  background: none;
+  border: none;
+  color: var(--dc-text-muted);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.dev-console-panel__dock:hover {
+  color: var(--dc-text);
 }
 
 .dev-console-panel__close {
@@ -172,12 +196,37 @@
 .dev-console-log-entry__meta {
   display: flex;
   gap: 8px;
+  align-items: baseline;
   margin-bottom: 2px;
 }
 
 .dev-console-log-entry__timestamp {
   color: var(--dc-text-muted);
   flex-shrink: 0;
+}
+
+.dev-console-log-entry__level {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.dev-console-log-entry__level--log {
+  background: var(--dc-border);
+  color: var(--dc-text-muted);
+}
+
+.dev-console-log-entry__level--warn {
+  background: rgba(255, 200, 0, 0.15);
+  color: #e5c07b;
+}
+
+.dev-console-log-entry__level--error {
+  background: rgba(224, 108, 117, 0.2);
+  color: #e06c75;
 }
 
 .dev-console-log-entry__message {

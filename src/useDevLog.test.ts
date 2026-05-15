@@ -28,6 +28,7 @@ describe('useDevLog', () => {
     expect(logBuffer.getEntries()).toHaveLength(1)
     expect(logBuffer.getEntries()[0].message).toBe('hello')
     expect(logBuffer.getEntries()[0].data).toEqual({ userId: 42 })
+    expect(logBuffer.getEntries()[0].level).toBe('log')
   })
 
   it('log function is stable across renders', () => {
