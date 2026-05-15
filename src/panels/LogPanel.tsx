@@ -22,7 +22,8 @@ export function LogPanel() {
   if (entries.length === 0) {
     return (
       <div className="dev-console-log-panel__empty">
-        No log entries yet. Call <code>log(message, data)</code> from <code>useDevLog()</code>.
+        No log entries yet. Use <code>useDevLog()</code> or{' '}
+        <code>console.log/warn/error()</code>.
       </div>
     )
   }
@@ -34,6 +35,11 @@ export function LogPanel() {
           <div className="dev-console-log-entry__meta">
             <span className="dev-console-log-entry__timestamp">
               {entry.timestamp.toLocaleTimeString()}
+            </span>
+            <span
+              className={`dev-console-log-entry__level dev-console-log-entry__level--${entry.level}`}
+            >
+              {entry.level}
             </span>
             <span className="dev-console-log-entry__message">{entry.message}</span>
           </div>
