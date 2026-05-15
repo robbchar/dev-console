@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git commit *)",
+      "Bash(git checkout *)",
+      "Bash(yarn typecheck *)",
+      "Bash(yarn add *)",
+      "Bash(echo \"Exit: $?\")",
+      "Bash(yarn build *)",
+      "Bash(gh pr *)"
+    ]
+  }
+}
