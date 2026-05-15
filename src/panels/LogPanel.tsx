@@ -8,10 +8,10 @@ export function LogPanel() {
 
   useEffect(() => {
     const unsub = logBuffer.subscribe(() => {
-      setEntries(logBuffer.getEntries())
+      setEntries([...logBuffer.getEntries()])
     })
     // Sync entries that arrived between initial render and subscription
-    setEntries(logBuffer.getEntries())
+    setEntries([...logBuffer.getEntries()])
     return unsub
   }, [])
 
