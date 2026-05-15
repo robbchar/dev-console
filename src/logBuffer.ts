@@ -2,6 +2,7 @@ export type LogEntry = {
   timestamp: Date
   message: string
   data?: unknown
+  level: 'log' | 'warn' | 'error'
 }
 
 type Listener = () => void
