@@ -10,7 +10,7 @@ export function useDevLog(): { log: LogFn } {
   const log = useCallback<LogFn>(
     (message, data) => {
       if (enabled) {
-        logBuffer.push({ timestamp: new Date(), message, data })
+        logBuffer.push({ timestamp: new Date(), message, data, level: 'log' })
       }
     },
     [enabled],
