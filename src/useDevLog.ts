@@ -1,0 +1,20 @@
+import { useCallback } from 'react'
+import { logBuffer } from './logBuffer'
+import { isDevEnabled } from './env'
+
+type LogFn = (message: string, data?: unknown) => void
+
+export function useDevLog(): { log: LogFn } {
+  const enabled = isDevEnabled()
+
+  const log = useCallback<LogFn>(
+    (message, data) => {
+      if (enabled) {
+        logBuffer.push({ timestamp: new Date(), message, data, level: 'log' })
+      }
+    },
+    [enabled],
+  )
+
+  return { log }
+}
