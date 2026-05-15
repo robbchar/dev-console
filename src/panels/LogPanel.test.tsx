@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, act } from '@testing-library/react'
 import { logBuffer } from '../logBuffer'
 import { LogPanel } from './LogPanel'
 
@@ -49,5 +49,14 @@ describe('LogPanel', () => {
     render(<LogPanel />)
     expect(screen.getByText('first')).toBeInTheDocument()
     expect(screen.getByText('second')).toBeInTheDocument()
+  })
+
+  it('updates live when an entry is pushed after mount', () => {
+    render(<LogPanel />)
+    expect(screen.queryByText('late entry')).not.toBeInTheDocument()
+    act(() => {
+      logBuffer.push({ timestamp: new Date(), message: 'late entry', level: 'warn' })
+    })
+    expect(screen.getByText('late entry')).toBeInTheDocument()
   })
 })
