@@ -4,6 +4,7 @@ export type DevCommand = {
   name: string
   description?: string
   panel: ComponentType<object>
+  persistent?: boolean
 }
 
 export function mergeCommands(

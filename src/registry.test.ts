@@ -34,4 +34,11 @@ describe('mergeCommands', () => {
     const result = mergeCommands([], consumer)
     expect(result.map((c) => c.name)).toEqual(['state', 'flags'])
   })
+
+  it('mergeCommands preserves persistent flag on consumer commands', () => {
+    const builtins: DevCommand[] = [{ name: 'log', panel: () => null, persistent: true }]
+    const consumer: DevCommand[] = [{ name: 'state', panel: () => null, persistent: true }]
+    const result = mergeCommands(builtins, consumer)
+    expect(result.find((c) => c.name === 'state')?.persistent).toBe(true)
+  })
 })
