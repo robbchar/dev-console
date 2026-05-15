@@ -7,10 +7,11 @@ import { DevConsolePalette } from './DevConsolePalette'
 import { DevConsolePanel } from './DevConsolePanel'
 import { LogPanel } from './panels/LogPanel'
 import { EnvPanel } from './panels/EnvPanel'
+import { logBuffer } from './logBuffer'
 import rawStyles from './styles/base.css?raw'
 
 const builtinCommands: DevCommand[] = [
-  { name: 'log', description: 'View dev log entries', panel: LogPanel },
+  { name: 'log', description: 'View dev log entries', panel: LogPanel, persistent: true },
   { name: 'env', description: 'Inspect environment variables', panel: EnvPanel },
 ]
 
@@ -82,6 +83,37 @@ export default function DevConsoleInner({ commands, children }: Props) {
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  useEffect(() => {
+    const orig = {
+      log: console.log,
+      warn: console.warn,
+      error: console.error,
+    }
+
+    function patch(level: 'log' | 'warn' | 'error') {
+      return (...args: unknown[]) => {
+        orig[level].apply(console, args)
+        logBuffer.push({
+          timestamp: new Date(),
+          message: args
+            .map((a) => (typeof a === 'string' ? a : JSON.stringify(a)))
+            .join(' '),
+          level,
+        })
+      }
+    }
+
+    console.log = patch('log')
+    console.warn = patch('warn')
+    console.error = patch('error')
+
+    return () => {
+      console.log = orig.log
+      console.warn = orig.warn
+      console.error = orig.error
+    }
   }, [])
 
   return (
